@@ -46,7 +46,7 @@ contacts:
 Some values support [*markdown*](https://www.markdownguide.org/basic-syntax/) (in the example
 above, the `description` field uses markdown).
 
-For a complete description of the configuration files and supported fields see the [*configuration* section](https://github.com/Ball-Man/webloft).
+For a complete description of the configuration files and supported fields see the [*configuration* section](https://github.com/Ball-Man/webloft/wiki/Home).
 
 ## How does it work
 Internally, the [django template system](https://docs.djangoproject.com/en/3.2/topics/templates/)
