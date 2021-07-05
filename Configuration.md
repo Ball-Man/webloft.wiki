@@ -1,7 +1,7 @@
 # Configuration and structure
 Webloft requires one specific configuration file, called `index.yaml`, which will be used to create the main pages of the website. However, webloft websites usually have a showcase of what we call *projects*. The name "project" comes from the original purpose of webloft, which is: making personal websites/portfolios.
 
-With this in mind, a "project" is any concrete job a person has worked on, eventually obtaining a final product (if you're a game developer, every game you worked on is a project).
+With this in mind, a "project" is any concrete job a person has worked on, eventually obtaining a final product (if you're a game developer, every game you worked on is a project, for instance).
 
 For this reason webloft's resulting websites usually follow this structure:
 * index.html
