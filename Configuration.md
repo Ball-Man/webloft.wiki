@@ -71,3 +71,20 @@ Each contact entry has to follow this format (in the example above, there are tw
 
 ### Projects (project.yaml)
 ...
+
+## Build
+When the all the configuration files are ready, a build can be obtained by simply using the `webloft` command:
+```bash
+webloft [path]
+```
+If `index.yaml` is in the current directory, the `path` argument is not required. Otherwise, `path` should lead to a directory containing the index file.
+
+In alternative, the module itself can be called:
+```bash
+# This does the exact same thing as calling webloft directly
+python -m webloft [path]
+```
+
+The `webloft` command accepts a couple of console arguments. For an overview call `webloft -h`.
+
+The built files can be found in a newly created `dist/` directory. The build is ready to be deployed to a web server of choice. Note that due to how files are organized, opening the files locally will lead to unexpected behavior. In order to correctly view the website deploy it to a web server or [preview it using Python's built in HTTP server](https://docs.python.org/3/library/http.server.html#http-server-cli).
