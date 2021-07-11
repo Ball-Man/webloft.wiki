@@ -70,7 +70,30 @@ Each contact entry has to follow this format (in the example above, there are tw
 | `url`     | The URL at which the contact should be pointing. If `display` is missing, this URL will be shown completely. |
 
 ### Projects (project.yaml)
-...
+Each project directory should contain a `project.yaml` file, whose purpose is providing configuration data for that specific project. Hence each project will be in a separate directory, and each project will have a separate and different `project.yaml`. A directory not containing a `project.yaml` file won't be considered a project directory, and no project page will be generated for that directory in the final build.
+
+#### The projects page (projects.html)
+The projects page is generated with a list of "items". Each item links to a specific project, and mainly consists of:
+* The project's name
+* A short description
+* A cover image
+
+These properties can be properly customized using the YAML fields (read below).
+
+#### Gallery
+Every project comes in two main sections, usually contained in the same page: a description and a gallery. The gallery is a set of images that is generated automatically, and it's purpose is to help the user building a showcase without having to individually paginate each image. The standard behavior is straight forward: every image contained in a project's directory will be copied over to the final build, and used in the generated gallery (these behaviors can be overridden by the YAML fields, see below).
+
+Here's a complete description of the currently supported fields:
+| key                | value description                                                                                                                                                                                                                                                                                                                                                          |
+|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `name`             | The name of the project.                                                                                                                                                                                                                                                                                                                                                   |
+| `description`      | A general description, displayed in the `index.html` of the project. The content of this field is essentially the content of the page describing the project. It supports **markdown syntax**, but newlines and some characters are a bit funky inside YAML files. If you want to write markdown freely you should probably see the `description_file` field (read below). |
+| `description_file` | When writing the full description inside the YAML field `description` is uncomfortable, this field can be used instead. The value should specify a filename that will be read and used as main description, overriding/overwriting the `description` field (eg. `description_file: desc.md`).                                                                              |
+| `shortdesc`        | A short description that will be shown in `projects.html` as a quick description of the project (defaults to empty string).                                                                                                                                                                                                                                                |
+| `gallery_images`   | A list of images (filenames) to be shown in the project's gallery. By default, all the images in the project's directory will be shown in the gallery (as long as their extension is contained in `imaage_types`, see below). Order is preserved in the gallery.                                                                                                           |
+| `image_types`      | A list of image extensions. If an image in the project's directory has one of the given extensions it will be showed in the gallery. Defaults to: `['.png', '.bmp', '.gif', '.jpg', '.jpeg']. Don't override it if not necessary.`                                                                                                                                         |
+| `main_image`       | The name of the image to be shown as "cover" of the project. This will be shown in `projects.html`, alongside `shortdesc` (if given). By default the first image of the gallery is used. If no images are given, defaults to nothing.                                                                                                                                      |
+| `project_files`    | A list of files in that will be copied to the final website. By default, all the files in the project's directory will be copied. Don't override if not necessary.                                                                                                                                                                                                         |
 
 ## Build
 When the all the configuration files are ready, a build can be obtained by simply using the `webloft` command:
